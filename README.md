@@ -7,6 +7,20 @@ Its mascot, **Boop**, shows the mood at a glance, and **Catch me up** tells you 
 
 ![AI Boop, For you](docs/screenshot.png) ![Catch me up](docs/catch-me-up.png)
 
+## Assignment 3 at a glance: the agentic Chrome plugin
+
+| Requirement | Where |
+|---|---|
+| Handles what an LLM can't do alone | Live prices, dated news, exact math, and ongoing price monitoring, all through tools |
+| 1. LLM called in a loop, each call carrying the whole history | [`src/agent/loop.js`](src/agent/loop.js): query → LLM → tool calls → tool results → LLM → … → final answer. The logs show "sent 1, 3, 5, 7 messages of history". |
+| 2. Reasoning chain shown | Toolbar popup → **📈 Stocks** → **Ask the agent**: every LLM call, tool call (with input) and tool result, then the final answer |
+| 3. At least 3 custom tools | 8 tools in [`src/agent/tools.js`](src/agent/tools.js): `find_ticker`, `get_stock_price`, `get_price_history`, `analyze_trend`, `get_smart_levels`, `search_stock_news`, `calculate`, `watch_price` |
+| 4. Clear names, described schemas, helpful errors | Each tool has a JSON schema with every field described; inputs are checked, and errors say how to fix the call (e.g. *"No price data for "NVIDIA"… Call find_ticker with the company name"*) |
+| LLM logs | [`logs/`](logs/): one file per run, with the query, each LLM response, each tool call and result, and the final answer |
+| Tools used per example | [table below](#examples-and-the-tools-the-agent-used) |
+
+Model: Claude Haiku (`claude-haiku-5-5`) with native tool use, called directly from the extension with your own API key.
+
 ## Features
 
 | | |
@@ -75,17 +89,20 @@ Open it from the toolbar popup (**📈 Stocks**). You ask a question; Claude Hai
 | `calculate` | Exact arithmetic (+ − × ÷ ^, exp, ln, sqrt, round, fib …), no `eval` | `src/agent/calc.js` |
 | `watch_price` | Continuous monitoring: a Chrome notification when a stock crosses a level | checked every minute by the service worker (`src/agent/watch.js`) |
 
-**Examples and the tools they use** (the buttons on the agent page; see `logs/` for real runs):
+### Examples and the tools the agent used
 
-| Example | Kind | Tools the agent is expected to use |
-|---|---|---|
-| Find news about Nvidia from the last 14 days and, for each news date, show how the stock moved that day. | Multi-step research | `find_ticker`, `search_stock_news`, `get_price_history` |
-| If I had invested $1,000 in Microsoft 30 days ago, what would it be worth today? | Calculation on live data | `find_ticker`, `get_price_history`, `calculate` |
-| Compare today's move for Nvidia, AMD and Intel, and give me the average change. | Several lookups + math | `get_stock_price` ×3, `calculate` |
-| How has Tesla done over the last year? When did it peak and start falling, and when did it start recovering? | Trend analysis | `find_ticker`, `analyze_trend` |
-| Is Apple unusually low or high right now? At what prices should I be alerted? | Learned thresholds | `find_ticker`, `get_smart_levels` |
-| Alert me when Apple rises 2% above its current price. | Continuous monitoring | `get_stock_price`, `calculate`, `watch_price` |
-| What is the sum of the exponentials of the first 6 Fibonacci numbers? | Pure calculation | `calculate` |
+From the real runs in [`logs/`](logs/) (Claude Haiku, Dec 25, 2026; market data from the Dec 24 session):
+
+| Example (button on the agent page) | Kind | LLM calls | Tools the agent used | Log |
+|---|---|---|---|---|
+| Find news about Nvidia from the last 14 days and, for each news date, show how the stock moved that day. | Multi-step research | 2 | `search_stock_news` + `get_price_history` (called together) | [01](logs/01-news-vs-price-nvidia.md) |
+| If I had invested $1,000 in Microsoft 30 days ago, what would it be worth today? Show the percent gain. | Calculation on live data | 3 | `get_price_history` → `calculate` ×2 | [02](logs/02-1000-dollars-in-microsoft.md) |
+| Compare today's move for Nvidia, AMD and Intel, and give me the average change. | Several lookups + math | 3 | `get_stock_price` ×3 → `calculate` | [03](logs/03-compare-nvda-amd-intc.md) |
+| How has Tesla done over the last year? When did it peak and start falling, and when did it bottom out and start recovering? | Trend analysis | 2 | `analyze_trend` | [04](logs/04-tesla-journey.md) |
+| Is Apple unusually low or high right now compared with how it usually moves? At what prices should I be alerted? | Learned thresholds | 3 | `get_smart_levels` → `calculate` ×3 | [05](logs/05-apple-smart-levels.md) |
+| Alert me when Tesla rises 2% above its current price. | Continuous monitoring | 4 | `get_stock_price` → `calculate` → `watch_price` | [06](logs/06-alert-tesla-plus-2-percent.md) |
+
+In these runs the agent knew the tickers, so it didn't need `find_ticker`; it uses it when a company name is unclear, or after an error tells it to.
 
 Prices are delayed market data from Yahoo Finance's public chart endpoint, which is unofficial and can change. This is information, not investment advice.
 

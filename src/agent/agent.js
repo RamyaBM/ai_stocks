@@ -14,7 +14,6 @@ const EXAMPLES = [
   ['📉📈 Journey', 'How has Tesla done over the last year? When did it peak and start falling, and when did it bottom out and start recovering?'],
   ['🧠 Smart levels', 'Is Apple unusually low or high right now compared with how it usually moves? At what prices should I be alerted?'],
   ['🔔 Alert me', 'Alert me when Apple rises 2% above its current price.'],
-  ['🧮 Math', 'What is the sum of the exponentials of the first 6 Fibonacci numbers?'],
 ];
 
 const ctx = { fetch: (u, o) => fetch(u, o), now: () => Date.now(), storage: chrome.storage.local };

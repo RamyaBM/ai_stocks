@@ -108,7 +108,7 @@ export function toMarkdownLog({ question, events, model = AGENT_MODEL, when = ne
       for (const c of e.toolCalls) out.push(`**Tool call:** \`${c.name}(${JSON.stringify(c.input)})\``, '');
     } else if (e.type === 'tool') {
       const body = JSON.stringify(e.ok ? e.result : { error: e.error }, null, 2);
-      out.push(`**Tool result** from \`${e.name}\` (${e.ok ? 'ok' : 'ERROR'}, ${e.ms} ms):`, '', '```json', body.length > 6000 ? body.slice(0, 6000) + '\n… (truncated)' : body, '```', '');
+      out.push(`**Tool result** from \`${e.name}\` (${e.ok ? 'ok' : 'ERROR'}, ${e.ms} ms):`, '', '```json', body.length > 40000 ? body.slice(0, 40000) + '\n… (truncated: over 40,000 characters)' : body, '```', '');
     } else if (e.type === 'final') {
       out.push('## Final answer', '', e.text, '');
     }

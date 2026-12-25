@@ -202,6 +202,7 @@ export const TOOLS = [
       const since = ctx.now() - days * 86400e3;
       const all = parseFeed(await res.text())
         .filter((i) => !i.ts || i.ts >= since)
+        .filter((i) => !/^[A-Z0-9_]+(\s*-\s*[^-]+)?$/.test(i.title.trim()))     // drop placeholder titles like "META_TITLE_QUOTE"
         .sort((a, b) => b.ts - a.ts)
         .map((i) => {
           const m = i.title.match(/^(.*) - ([^-]+)$/);       // Google News titles end with " - Source"
