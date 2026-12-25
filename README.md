@@ -1,5 +1,6 @@
 # AI Boop — what's happening in AI, right now
 
+
 AI Boop is a Chrome extension that puts a small floating card in the corner of every website.
 The card shows what is happening in the AI world **as it happens**: official launches, trending
 discussions, open-source hits, outages, and breaking news. It updates by itself every few minutes.
