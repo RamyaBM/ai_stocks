@@ -1,0 +1,54 @@
+# AI Boop stock watch: checks your watchlist every 10 minutes on weekdays during US market hours,
+# and sends Telegram / email alerts when a stock reaches one of its smart levels. Free on GitHub.
+name: Stock watch
+
+on:
+  schedule:
+    # Times are UTC: 13:00-21:59 covers the US market day (9:30-16:00 New York) in summer and winter.
+    - cron: '*/10 13-21 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'normal = check now · test = test message · simulate-drop / simulate-rise = pretend the first stock crossed a smart level · force = re-send current signals'
+        type: choice
+        options: [normal, test, simulate-drop, simulate-rise, force]
+        default: normal
+
+permissions:
+  contents: write          # to save server/state.json, so the same alert isn't sent twice
+
+concurrency:
+  group: stock-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASS: ${{ secrets.SMTP_PASS }}
+      ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install email support
+        if: ${{ env.SMTP_HOST != '' }}
+        run: npm install --no-save --no-audit --no-fund nodemailer
+      - name: Check the watchlist
+        run: node server/monitor.mjs ${{ github.event.inputs.mode == 'test' && '--test' || github.event.inputs.mode == 'force' && '--force' || github.event.inputs.mode == 'simulate-drop' && '--simulate=drop' || github.event.inputs.mode == 'simulate-rise' && '--simulate=rise' || '' }}
+      - name: Save which alerts were sent
+        run: |
+          git config user.name "ai-boop-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add server/state.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Stock watch: update alert state [skip ci]"
+          git push

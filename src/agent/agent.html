@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Boop · Stocks</title>
+  <link rel="stylesheet" href="../shared/page.css">
+  <link rel="stylesheet" href="agent.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brandrow">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <div class="small muted">AI Boop · Stocks</div>
+          <h1>Stocks</h1>
+        </div>
+      </div>
+      <div class="seg" role="tablist" aria-label="Stocks views">
+        <button role="tab" id="tab-btn-tracker" aria-controls="tab-tracker" aria-selected="true">Tracker</button>
+        <button role="tab" id="tab-btn-agent" aria-controls="tab-agent" aria-selected="false">Ask the agent</button>
+      </div>
+    </header>
+
+    <div id="tab-tracker" role="tabpanel" aria-labelledby="tab-btn-tracker" class="tabpanel">
+      <section class="card" aria-labelledby="wl-h">
+        <div class="chainhead">
+          <h2 id="wl-h">Your companies</h2>
+          <span class="small muted" id="wl-updated"></span>
+        </div>
+        <div id="watchlist" class="wl" role="listbox" aria-label="Companies you track"></div>
+        <form id="add-form" class="addrow" autocomplete="off">
+          <input id="add-q" type="search" placeholder="Add a company: name or ticker, e.g. Tesla" aria-label="Add a company">
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <ul id="add-results" class="results" hidden></ul>
+      </section>
+
+      <section class="card detail" id="detail" aria-live="polite">
+        <div class="dhead">
+          <div>
+            <div class="small muted" id="d-name">Pick a company</div>
+            <div class="price"><span id="d-price">–</span> <span id="d-change" class="chg"></span></div>
+            <div class="small muted" id="d-asof"></div>
+          </div>
+          <div class="controls">
+            <div class="seg small-seg" role="radiogroup" aria-label="Period">
+              <button role="radio" data-range="6mo" aria-checked="false">6 months</button>
+              <button role="radio" data-range="1y" aria-checked="true">1 year</button>
+            </div>
+            <label class="small muted">Turning points
+              <select id="swing" aria-label="Turning point sensitivity">
+                <option value="15">big moves (15%)</option>
+                <option value="8" selected>medium (8%)</option>
+                <option value="4">small (4%)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="chart" class="chartbox" role="img" aria-label="Price chart"></div>
+        <div class="stats" id="stats"></div>
+        <div class="smart" id="smart" hidden>
+          <h3 class="jh">Smart levels <span class="small muted">· learned from this stock's last 2 years</span></h3>
+          <div id="smart-body"></div>
+        </div>
+        <h3 class="jh">The journey</h3>
+        <ol id="journey" class="journey"></ol>
+        <p class="small muted note">Delayed market data from Yahoo Finance. This shows how a stock has moved; it is not advice on what to buy or when. Past moves don't predict future ones.</p>
+      </section>
+    </div>
+
+    <div id="tab-agent" role="tabpanel" aria-labelledby="tab-btn-agent" class="tabpanel" hidden>
+    <div class="small muted" id="model"></div>
+
+    <section class="card ask" aria-labelledby="ask-h">
+      <h2 id="ask-h" class="sr">Your question</h2>
+      <form id="form">
+        <textarea id="q" rows="3" placeholder="e.g. Find news about Nvidia from the last 14 days and show how the stock moved on each news date." aria-label="Your question"></textarea>
+        <div class="row">
+          <div class="examples" id="examples" aria-label="Examples"></div>
+          <div class="buttons">
+            <button type="button" class="btn" id="stop" hidden>Stop</button>
+            <button type="submit" class="btn primary" id="go">Ask the agent</button>
+          </div>
+        </div>
+      </form>
+      <div id="nokey" class="small warnbox" hidden>The agent uses Claude with your own API key. <a href="../options/options.html#ai">Add your Claude API key in Settings</a>, then come back.</div>
+      <div class="small muted tools">Tools: <span id="toolnames"></span></div>
+    </section>
+
+    <section class="card chain" id="chain-card" hidden aria-labelledby="chain-h">
+      <div class="chainhead">
+        <h2 id="chain-h">Reasoning chain</h2>
+        <div class="buttons">
+          <button class="btn sm" id="copy" disabled>Copy log</button>
+          <button class="btn sm" id="download" disabled>Download log</button>
+        </div>
+      </div>
+      <div id="status" class="small muted" role="status" aria-live="polite"></div>
+      <ol id="chain" class="steps"></ol>
+    </section>
+
+    <section class="card" aria-labelledby="w-h">
+      <div class="chainhead">
+        <h2 id="w-h">Price watches</h2>
+        <button class="btn sm" id="checknow">Check now</button>
+      </div>
+      <p class="small muted">Set by the <code>watch_price</code> tool. Checked about every minute while Chrome is open; you get a notification when a level is crossed. <b>🧪 Test</b> shows that notification now with a pretend price, so you can check it works when the market is closed.</p>
+      <ul id="watches" class="watches"></ul>
+      <p id="watch-msg" class="small warnbox" role="status" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="l-h">
+      <h2 id="l-h">Saved logs</h2>
+      <p class="small muted">The last 10 runs, ready to download for your repository.</p>
+      <ul id="logs" class="watches"></ul>
+    </section>
+    </div>
+  </main>
+  <script type="module" src="agent.js"></script>
+  <script type="module" src="tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "stocks": [
+    "AAPL",
+    "NVDA",
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "META",
+    "TSLA",
+    "AMD"
+  ],
+  "explain_with_ai": true,
+  "fixed_levels": []
+}

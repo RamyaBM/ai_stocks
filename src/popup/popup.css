@@ -1,0 +1,31 @@
+body { width: 352px; background: var(--bg); }
+body::before { content: ""; display: block; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .7; }
+.pop { padding: 14px 18px 12px; display: flex; flex-direction: column; gap: 11px; }
+.grow { flex: 1; min-width: 0; }
+h1 { font-size: 19px; }
+.iconbtn { border: 0; background: transparent; width: 32px; height: 32px; border-radius: 50%; font-size: 17px; color: var(--fg2); }
+.iconbtn:hover { background: var(--wash); color: var(--gold-text); }
+.iconbtn.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tile { padding: 8px 12px; }
+.tile .cap { white-space: nowrap; font-size: 11px; }
+.tile .num { font-size: 24px; }
+.sec { font: 600 10px/1 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .14em; color: var(--gold-text); margin-bottom: 6px; }
+.latest { list-style: none; margin: 0; padding: 0; }
+.latest li { border-bottom: 1px solid var(--line); }
+.latest li:last-child { border-bottom: 0; }
+.latest a { display: flex; gap: 10px; padding: 7px 0; align-items: flex-start; color: inherit; text-decoration: none; font-size: 13px; }
+.latest a:hover .t { text-decoration: underline; }
+.latest .t { font-weight: 500; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.latest .m { font-size: 11px; color: var(--fg2); }
+.toggles { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.switch { padding: 8px 0; font-size: 13px; }
+.actions { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+.outage { background: color-mix(in srgb, var(--red) 9%, transparent); border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 600; }
+.foot { margin: 0; text-align: center; }
+.latest .m { display: block; margin-top: 2px; }
+
+.latest .w { display: block; font-size: 11px; color: var(--gold-text); }
+.sec { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.latest .cat-ic { margin-top: 2px; }

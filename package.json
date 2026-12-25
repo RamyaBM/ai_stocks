@@ -1,0 +1,18 @@
+{
+  "name": "ai-boop",
+  "version": "3.3.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Boop — live AI news floating widget (Chrome extension, Manifest V3)",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node tests/live-smoke.mjs",
+    "e2e": "node e2e/ui-check.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "bench": "node benchmark/run.mjs",
+    "bench:dry": "node benchmark/run.mjs --dry-run",
+    "watch": "node server/monitor.mjs",
+    "watch:dry": "node server/monitor.mjs --dry-run",
+    "watch:simulate": "node server/monitor.mjs --simulate=drop"
+  }
+}

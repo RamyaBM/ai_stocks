@@ -1,0 +1,73 @@
+:root {
+  /* Midnight gold — ivory paper (light) / onyx (dark), champagne gold accents. Mirrors the floating card. */
+  color-scheme: light;
+  --bg: #fbf8f2; --bg2: #f3eee3; --page: #f5f0e6; --fg: #1c1915; --fg2: #6b604f; --line: #e6dccb;
+  --gold: #c9a96e; --gold-hi: #e5c88f; --gold-text: #86672c; --on-gold: #1a150c; --wash: rgba(201, 169, 110, .12);
+  --metal: linear-gradient(135deg, #ecd3a0 0%, #c9a96e 45%, #a8854a 100%);
+  --red: #b3362c; --green: #2f7d45;
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --radius: 16px;
+  --shadow: 0 18px 50px -20px rgba(60, 44, 18, .25);
+  font: 14px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--fg); background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #131217; --bg2: #1b1920; --page: #0d0c10; --fg: #f3ede2; --fg2: #a99e8c; --line: #2c2720;
+    --gold-text: #e5c88f; --wash: rgba(201, 169, 110, .09); --red: #e0675b; --green: #6cc788;
+    --shadow: 0 24px 60px -24px rgba(0, 0, 0, .8); }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--gold-text); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--gold) 50%, transparent); }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 500; letter-spacing: .005em; }
+
+.logo { width: 34px; height: 34px; border-radius: 50%; flex: none; display: inline-grid; place-items: center;
+  background: radial-gradient(circle at 30% 25%, #2a2630, #0e0d11 70%); box-shadow: inset 0 0 0 1px var(--gold);
+  color: var(--gold-hi); }
+.logo .face { width: 100%; height: 100%; display: block; }
+.logo[data-mood="worried"] { color: #ff8a7c; }
+.brandrow { display: flex; align-items: center; gap: 12px; }
+.muted { color: var(--fg2); }
+.small { font-size: 12px; }
+.cat-ic { color: var(--gold-text); vertical-align: -3px; flex: none; }
+
+.btn { border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 999px; padding: 8px 16px; font-weight: 500; transition: all .15s; }
+.btn:hover { border-color: var(--gold); background: var(--wash); }
+.btn.primary { border: 0; color: var(--on-gold); background: var(--metal); font-weight: 600; letter-spacing: .01em;
+  box-shadow: 0 8px 18px -8px rgba(156, 122, 60, .65), inset 0 1px 0 rgba(255,255,255,.35); }
+.btn.primary:hover { filter: brightness(1.06); background: var(--metal); }
+.btn.danger { color: var(--red); }
+.btn.danger:hover { border-color: var(--red); background: color-mix(in srgb, var(--red) 8%, transparent); }
+.btn:disabled { opacity: .55; cursor: default; }
+
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+
+/* toggle switch */
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; }
+.switch + .switch { border-top: 1px solid var(--line); }
+.switch input { appearance: none; width: 40px; height: 22px; border-radius: 11px; background: var(--line); position: relative; cursor: pointer; flex: none; transition: background .2s; margin: 0; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.switch input:checked { background: var(--metal); }
+.switch input:checked::after { transform: translateX(18px); }
+.switch .lbl { display: flex; flex-direction: column; }
+.switch .lbl small { color: var(--fg2); font-size: 12px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.tile { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.tile .num { font: 500 28px/1.1 var(--serif); color: var(--fg); }
+.tile .cap { font-size: 12px; color: var(--fg2); display: flex; align-items: center; gap: 5px; }
+
+.pill { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg2); }
+.pill.ok { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, transparent); }
+.pill.err { color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, transparent); }
+.pill.live { background: var(--red); border-color: var(--red); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+[hidden] { display: none !important; }
+/* the ✦ ornament on gold buttons */
+.btn.primary { white-space: nowrap; }
+.pill.warn { color: var(--gold-text); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
