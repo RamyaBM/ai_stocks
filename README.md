@@ -1,6 +1,5 @@
 # AI Boop — what's happening in AI, right now
 
-
 AI Boop is a Chrome extension that puts a small floating card in the corner of every website.
 The card shows what is happening in the AI world **as it happens**: official launches, trending
 discussions, open-source hits, outages, and breaking news. It updates by itself every few minutes.
@@ -17,7 +16,7 @@ Its mascot, **Boop**, shows the mood at a glance, and **Catch me up** tells you 
 | 2. Reasoning chain shown | Toolbar popup → **📈 Stocks** → **Ask the agent**: every LLM call, tool call (with input) and tool result, then the final answer |
 | 3. At least 3 custom tools | 8 tools in [`src/agent/tools.js`](src/agent/tools.js): `find_ticker`, `get_stock_price`, `get_price_history`, `analyze_trend`, `get_smart_levels`, `search_stock_news`, `calculate`, `watch_price` |
 | 4. Clear names, described schemas, helpful errors | Each tool has a JSON schema with every field described; inputs are checked, and errors say how to fix the call (e.g. *"No price data for "NVIDIA"… Call find_ticker with the company name"*) |
-| LLM logs | [`logs/`](logs/): one file per run, with the query, each LLM response, each tool call and result, and the final answer |
+| LLM logs | [`logs/`](logs/): one file per run, with the query, each LLM response, each tool call and result, and the final answer. Logs 07–08 show error handling. |
 | Tools used per example | [table below](#examples-and-the-tools-the-agent-used) |
 
 Model: Claude Haiku (`claude-haiku-5-5`) with native tool use, called directly from the extension with your own API key.
@@ -102,8 +101,10 @@ From the real runs in [`logs/`](logs/) (Claude Haiku, Dec 25, 2026; market data 
 | How has Tesla done over the last year? When did it peak and start falling, and when did it bottom out and start recovering? | Trend analysis | 2 | `analyze_trend` | [04](logs/04-tesla-journey.md) |
 | Is Apple unusually low or high right now compared with how it usually moves? At what prices should I be alerted? | Learned thresholds | 3 | `get_smart_levels` → `calculate` ×3 | [05](logs/05-apple-smart-levels.md) |
 | Alert me when Tesla rises 2% above its current price. | Continuous monitoring | 4 | `get_stock_price` → `calculate` → `watch_price` | [06](logs/06-alert-tesla-plus-2-percent.md) |
+| What's the price of the stock XYZQW? | Error handling | 3 | `get_stock_price` (error: *"…Call find_ticker with the company name"*) → `find_ticker` (error) → honest answer, no invented price | [07](logs/07-error-unknown-ticker.md) |
+| Find news about ZZZZZ from the last 14 days … compare it with different companies | Error handling | 3 | `search_stock_news` (only game guides) → `find_ticker` (error) → asks which company was meant | [08](logs/08-error-not-a-company.md) |
 
-In these runs the agent knew the tickers, so it didn't need `find_ticker`; it uses it when a company name is unclear, or after an error tells it to.
+In runs 01–06 the agent knew the tickers, so it didn't need `find_ticker`. Runs 07 and 08 show the error path: a tool returns an error that says how to fix the call, the agent follows that advice (calls `find_ticker`), and when there is still no match it says so instead of inventing data.
 
 Prices are delayed market data from Yahoo Finance's public chart endpoint, which is unofficial and can change. This is information, not investment advice.
 
