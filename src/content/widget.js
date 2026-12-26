@@ -316,6 +316,7 @@
       <footer class="foot">
         <button class="cta wide ${more ? '' : 'ghost'}" data-act="catchup" ${all.length ? '' : 'disabled'}>${more ? `Catch me up <small>${more} ${more === 1 ? 'story' : 'stories'}, ${more * 6} seconds</small>` : 'You’re all caught up <small>play again</small>'}</button>
         <button class="ib brief" data-act="brief" aria-label="Summarize today" title="Summarize today">✦</button>
+        <button class="ib brief" data-act="stocks" aria-label="Open Stocks: tracker and agent" title="Stocks: tracker and agent">📈</button>
       </footer>`}
     </section>`;
   }
@@ -468,6 +469,7 @@
     }
     if (act === 'menu') { S.menuOpen = !S.menuOpen; render(); return; }
     if (act === 'brief') { send({ type: 'openBrief' }); return; }
+    if (act === 'stocks') { send({ type: 'openAgent' }); return; }
     if (act === 'options') { S.menuOpen = false; render(); send({ type: 'openOptions' }); return; }
     if (act === 'feedback') { S.menuOpen = false; render(); send({ type: 'openOptions', section: 'feedback' }); return; }
     if (act === 'hide-site') {

@@ -93,6 +93,12 @@ try {
   await reset();
   let p = await open(SITE + '/');
   check('card renders', (await p.inCard(`r => r.querySelectorAll('.item').length`)) > 0);
+  const foot = await p.inCard(`r => { const f = r.querySelector('.foot'); const fr = f.getBoundingClientRect(); return { inside: [...f.children].every((c) => { const b = c.getBoundingClientRect(); return b.left >= fr.left - 0.5 && b.right <= fr.right + 0.5; }), stocks: !!r.querySelector('[data-act=stocks]'), ctaFits: (() => { const c = r.querySelector('.cta.wide'); return c.scrollWidth <= c.clientWidth + 1; })() }; }`);
+  check('card: the 📈 Stocks button sits in the bottom bar without pushing anything out', foot.stocks && foot.inside && foot.ctaFits, foot);
+  if (process.env.SHOT_CARD) {
+    const { result: { data } } = await p.c.call('Page.captureScreenshot', { format: 'png' });
+    (await import('node:fs')).writeFileSync(process.env.SHOT_CARD, Buffer.from(data, 'base64'));
+  }
   await p.inCard(...click('[data-key="all"]'));
   const chip = await p.inCard(`async r => { const row = r.querySelector('.chips'); row.scrollLeft = 9999; await new Promise(q => setTimeout(q, 80)); const list = r.querySelector('.list'); list.scrollTop = 400;
     [...r.querySelectorAll('.chip')].find(c => c.dataset.cat === 'curators').click(); const n = r.querySelector('.chips'), on = r.querySelector('.chip.on').getBoundingClientRect(), box = n.getBoundingClientRect();

@@ -46,7 +46,7 @@ Model: Claude Haiku (`claude-haiku-5-5`) with native tool use, called directly f
 
 ## 📈 Stock Tracker
 
-Open it from the toolbar popup (**📈 Stocks**). Pick the companies you follow (search by name or ticker; 8 big tech names to start), and for each one see:
+Open it from the toolbar popup (**📈 Stocks**) or the **📈** button at the bottom of the floating card. Pick the companies you follow (search by name or ticker; 8 big tech names to start), and for each one see:
 - the live price (delayed) and today's change, refreshed every minute;
 - a 6-month or 1-year chart with a hover tooltip;
 - the **highest and lowest close**, with dates, and how far today is from each;
@@ -170,7 +170,7 @@ ai-boop/
 ```bash
 npm test             # 110 tests: parsers, de-dup, outages, ranking, backoff, structured output + regression probes
 npm run smoke        # fetches all 30 live sources through the real parsers
-npm run e2e          # 76 UI checks in a real headless Chrome (card, popup, brief, settings); no outside network
+npm run e2e          # 78 UI checks in a real headless Chrome (card, popup, brief, settings); no outside network
 node tests/sw-sim.mjs  # runs the real service worker end to end against a mocked chrome.* API
 ```
 
